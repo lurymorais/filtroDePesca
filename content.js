@@ -5,7 +5,7 @@
     let isEnabled = true;
     let isReady = false;
     const BOT_NAME = 'twishgamebot';
-    const BLOCKED_WORDS = ['$pescar', '$fish', '$aceitar', '$entrar', '$duelar', '$duel', '$cooldown', '$cd'];
+    const BLOCKED_WORDS = ['$pescar', '$fish', '$aceitar', '$entrar', '$duelar', '$duel', '$cooldown', '$cd', '$inventario'];
 
     let pendingFiltered = 0;
     let saveTimer = null;
@@ -35,6 +35,17 @@
                 }
             }, 500);
         }
+    }
+
+    function queueUnfilteredCount() {
+        if (!isContextValid()) return;
+        try {
+            chrome.storage.local.get(['filteredCount'], (res) => {
+                if (chrome.runtime.lastError) return;
+                const total = Math.max(0, (res.filteredCount || 0) - 1);
+                chrome.storage.local.set({ filteredCount: total });
+            });
+        } catch (e) {}
     }
 
     function refreshAllMessages() {
@@ -81,17 +92,7 @@
 
             if (wasHidden && container.dataset.counted === 'true') {
                 delete container.dataset.counted;
-                if (pendingFiltered > 0) {
-                    pendingFiltered--;
-                } else if (isContextValid()) {
-                    try {
-                        chrome.storage.local.get(['filteredCount'], (res) => {
-                            if (chrome.runtime.lastError) return;
-                            const total = Math.max(0, (res.filteredCount || 0) - 1);
-                            chrome.storage.local.set({ filteredCount: total });
-                        });
-                    } catch (e) {}
-                }
+                queueUnfilteredCount();
             }
             return;
         }
