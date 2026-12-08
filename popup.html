@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 295px;
+      margin: 0;
+      padding: 22px 20px 16px 20px;
+      background-color: #10161d;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      text-align: center;
+      position: relative;
+    }
+
+    .switch-wrapper {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .switch-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #38bdf8;
+    }
+
+    .switch-label.off { color: #7d8b99; }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 32px;
+      height: 18px;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; padding: 0; }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #283646;
+      transition: 0.2s;
+      border-radius: 18px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 12px;
+      width: 12px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider { background-color: #e11d48; }
+    input:checked + .slider:before { transform: translateX(14px); }
+
+    h3 {
+      margin: 0 0 16px 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #f0f6fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3::before {
+      content: "";
+      display: block;
+      width: 54px;
+      height: 54px;
+      background-image: url('icon128.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-color: #18222d;
+      border: 1px solid #283646;
+      border-radius: 14px;
+      padding: 6px;
+      box-sizing: border-box;
+    }
+
+    label.field-label {
+      display: block;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #7d8b99;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 76px 11px 12px;
+      background-color: #18222d;
+      border: 1px solid #283646;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 13px;
+      text-align: left;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]::placeholder { color: #4b5866; }
+    input[type="text"]:focus { outline: none; border-color: #e11d48; }
+
+    button#saveBtn {
+      float: right;
+      position: relative;
+      margin-top: -33px;
+      margin-right: 5px;
+      padding: 6px 13px;
+      background-color: #e11d48;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    button#saveBtn:hover { background-color: #be123c; }
+
+    #status {
+      clear: both;
+      padding-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #38bdf8;
+      text-align: center;
+      min-height: 15px;
+    }
+
+    .stat-box {
+      background-color: #151d26;
+      border: 1px solid #23303f;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    .stat-number {
+      font-size: 18px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      color: #f0f6fc;
+      line-height: 1.2;
+    }
+
+    .stat-number.accent { color: #38bdf8; }
+
+    .stat-label {
+      display: block;
+      font-size: 10px;
+      color: #7d8b99;
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+
+    .trial-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: linear-gradient(135deg, #1e1b2e 0%, #18222d 100%);
+      border: 1px solid #e11d48;
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .trial-banner.show { display: block; }
+
+    .trial-banner p {
+      margin: 0 0 8px 0;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #e2e8f0;
+    }
+
+    .trial-banner button {
+      width: 100%;
+      padding: 6px 10px;
+      background-color: #e11d48;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #1e2936;
+    }
+
+    .footer-btn {
+      padding: 8px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid #283646;
+      background-color: #18222d;
+      color: #cbd5e1;
+      transition: all 0.15s;
+    }
+
+    .footer-btn:hover {
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .footer-btn.donate {
+      background-color: rgba(225, 29, 72, 0.15);
+      border-color: #e11d48;
+      color: #fda4af;
+    }
+
+    .footer-btn.donate:hover {
+      background-color: #e11d48;
+      color: #ffffff;
+    }
+
+    .store-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 10.5px;
+      color: #64748b;
+      text-decoration: none;
+    }
+
+    .store-link:hover { color: #38bdf8; text-decoration: underline; }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(10, 14, 20, 0.88);
+      backdrop-filter: blur(2px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal-card {
+      background-color: #18222d;
+      border: 1px solid #334458;
+      border-radius: 12px;
+      padding: 15px;
+      width: 100%;
+      max-height: 94%;
+      overflow-y: auto;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+      text-align: left;
+    }
+
+    .modal-title {
+      margin: 0 0 8px 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f0f6fc;
+      text-align: center;
+    }
+
+    .modal-text {
+      margin: 0 0 10px 0;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #94a3b8;
+    }
+
+    .modal-disclaimer {
+      padding: 8px 10px;
+      background-color: #10161d;
+      border-left: 3px solid #e11d48;
+      border-radius: 4px;
+      font-size: 10.5px;
+      line-height: 1.4;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    .pix-box {
+      background-color: #10161d;
+      border: 1px solid #283646;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .pix-suggest {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin: 0 0 8px 0;
+    }
+
+    .qr-wrapper {
+      background-color: #ffffff;
+      padding: 8px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .qr-wrapper img {
+      display: block;
+      width: 135px;
+      height: 135px;
+      object-fit: contain;
+    }
+
+    .pix-key-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .pix-key-input {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 10.5px;
+      background: #18222d;
+      border: 1px solid #283646;
+      border-radius: 4px;
+      color: #e6edf3;
+    }
+
+    .copy-btn {
+      padding: 6px 10px;
+      background-color: #38bdf8;
+      color: #0f172a;
+      border: none;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .modal-btn-primary {
+      width: 100%;
+      padding: 8px 12px;
+      background-color: #e11d48;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-btn-primary:hover { background-color: #be123c; }
+  </style>
+</head>
+<body>
+  <div class="switch-wrapper">
+    <span id="toggleText" class="switch-label">Ativo</span>
+    <label class="switch" title="Ativar ou pausar filtro">
+      <input type="checkbox" id="toggleFilter" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <h3>Filtra Vara</h3>
+  <label class="field-label" for="username">Seu nick (sem @):</label>
+  <input type="text" id="username" placeholder="ex: seu_nick">
+  <button id="saveBtn">Salvar</button>
+  <div id="status"></div>
+
+  <div class="stat-box">
+    <span class="stat-label">Mensagens filtradas</span>
+    <span id="filteredCount" class="stat-number">0</span>
+  </div>
+
+  <div id="trialBanner" class="trial-banner">
+    <p>🎉 Você já usa o <strong>Filtra Vara</strong> há mais de 30 dias! O filtro continua gratuito, mas considere apoiar o projeto.</p>
+    <button id="bannerDonateBtn">Apoiar com Pix (Sugestão R$ 6,70)</button>
+  </div>
+
+  <div class="footer-actions">
+    <button id="howItWorksBtn" class="footer-btn">Como funciona?</button>
+    <button id="donateBtn" class="footer-btn donate">Faça uma doação</button>
+  </div>
+
+  <a href="#" id="storeLink" class="store-link">Página na Chrome Web Store ↗</a>
+
+  <div id="alertModal" class="modal-overlay">
+    <div class="modal-card" style="text-align: center;">
+      <p id="alertTitle" class="modal-title">Filtro atualizado</p>
+      <p id="alertMessage" class="modal-text" style="text-align: center;">Talvez seja necessário recarregar a página da Twitch para aplicar a alteração.</p>
+      <button id="alertOkBtn" class="modal-btn-primary">OK</button>
+    </div>
+  </div>
+
+  <div id="howModal" class="modal-overlay">
+    <div class="modal-card">
+      <p class="modal-title">Como o Filtra Vara funciona?</p>
+      <p class="modal-text">
+        Oculta visualmente do chat da Twitch mensagens contendo <strong>$pescar</strong>, <strong>$fish</strong> e respostas do <strong>TwishGameBot</strong>, preservando 100% das suas mensagens e qualquer resposta que mencione seu <strong>@nick</strong>.
+      </p>
+      <div class="modal-disclaimer">
+        <strong>Aviso de Fair Play:</strong> Esta extensão atua exclusivamente como filtro visual na tela. Ela <strong>não</strong> automatiza comandos, <strong>não</strong> cria alertas ou timers na tela e <strong>não</strong> oferece nenhuma vantagem competitiva no uso do bot.
+      </div>
+      <button id="closeHowBtn" class="modal-btn-primary">OK, entendi</button>
+    </div>
+  </div>
+
+  <div id="donateModal" class="modal-overlay">
+    <div class="modal-card">
+      <p class="modal-title">Apoie o desenvolvimento</p>
+      <p class="modal-text" style="text-align: center;">
+        O <strong>Filtra Vara</strong> é gratuito e sem anúncios. Escaneie o QR Code ou copie a chave Pix para contribuir com qualquer valor!
+      </p>
+      <div class="pix-box">
+        <p class="pix-suggest">Sugestão: R$ 6,70 (ou qualquer valor)</p>
+        <div class="qr-wrapper">
+          <img src="pix.png" alt="QR Code Pix">
+        </div>
+        <div class="pix-key-row">
+          <input type="text" id="pixKeyInput" class="pix-key-input" readonly>
+          <button id="copyPixBtn" class="copy-btn">Copiar chave</button>
+        </div>
+      </div>
+      <button id="closeDonateBtn" class="modal-btn-primary">Fechar</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Filtra Vara - Filtro de $pescar para Twitch",
+  "version": "1.0.1",
+  "description": "Oculta mensagens com $pescar, $fish e do TwishGameBot, mantendo apenas mensagens do usuário e menções.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Configurar Filtra Vara",
+    "default_icon": {
+      "128": "icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.twitch.tv/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "128": "icon128.png"
+  }
+}
