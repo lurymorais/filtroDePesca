@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Filtra Vara - Filtro de $pescar para Twitch",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Oculta mensagens com $pescar, $fish e do TwishGameBot, mantendo apenas mensagens do usuário e menções.",
   "permissions": [
     "storage"
